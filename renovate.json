@@ -15,6 +15,14 @@
       "groupSlug": "dependencies-minor-patch"
     },
     {
+      "description": "Open one PR for major updates. Review, then squash. vite-plus and vite-plus-core stay in their own group.",
+      "matchUpdateTypes": ["major"],
+      "matchPackageNames": ["!/^(vite-plus|@voidzero-dev\\/vite-plus-core)$/"],
+      "groupName": "all major dependencies",
+      "groupSlug": "all-major",
+      "automerge": false
+    },
+    {
       "description": "vite-plus is the core toolchain; keep vite-plus and its pinned vite override (vite-plus-core) in lockstep and require manual review",
       "matchPackageNames": ["vite-plus", "@voidzero-dev/vite-plus-core"],
       "automerge": false,
