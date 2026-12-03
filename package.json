@@ -13,11 +13,11 @@
   },
   "type": "module",
   "scripts": {
-    "dev": "node scripts/generate-github-config.js && node scripts/parse-readme.js && next dev",
-    "build": "node scripts/generate-github-config.js && node scripts/parse-readme.js && next build",
-    "start": "next start",
-    "parse-readme": "node scripts/parse-readme.js",
-    "test": "node --test scripts/parse-readme.test.js lib/groupFilters.test.js lib/entryIcon.test.js",
+    "dev": "vp exec node scripts/generate-github-config.js && vp exec node scripts/parse-readme.js && vp exec next dev",
+    "build": "vp exec node scripts/generate-github-config.js && vp exec node scripts/parse-readme.js && vp exec next build",
+    "start": "vp exec next start",
+    "parse-readme": "vp exec node scripts/parse-readme.js",
+    "test": "vp exec node --test scripts/parse-readme.test.js lib/groupFilters.test.js lib/entryIcon.test.js",
     "prepare": "vp config"
   },
   "dependencies": {

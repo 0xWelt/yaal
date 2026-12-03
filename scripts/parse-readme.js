@@ -589,14 +589,14 @@ async function main() {
   // 显示帮助信息
   if (process.argv.includes('--help') || process.argv.includes('-h')) {
     console.log(`
-Usage: node parse-readme.js
+Usage: vp exec node scripts/parse-readme.js
 
 Automatic file detection:
   - Checks parent directory first: ../README.md
   - Falls back to local directory: ./README.md
 
 Examples:
-  node parse-readme.js                    # Automatic detection
+  vp exec node scripts/parse-readme.js    # Automatic detection
 `);
     return;
   }
