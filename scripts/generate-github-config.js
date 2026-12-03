@@ -6,14 +6,14 @@ function generateGitHubConfig() {
   // 显示帮助信息
   if (process.argv.includes('--help') || process.argv.includes('-h')) {
     console.log(`
-Usage: node generate-github-config.js
+Usage: vp exec node scripts/generate-github-config.js
 
 Automatic file detection:
   - Checks parent directory first: ../yaal.config.yaml
   - Falls back to local directory: ./yaal.config.yaml
 
 Examples:
-  node generate-github-config.js                    # Automatic detection
+  vp exec node scripts/generate-github-config.js    # Automatic detection
 `);
     return;
   }

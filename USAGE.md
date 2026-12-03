@@ -6,15 +6,15 @@ yaal - Yet Another Awesome List
 
 ## SYNOPSIS
 
-**npm run dev**
+**vp run dev**
 
-**npm run build**
+**vp run build**
 
 ## DESCRIPTION
 
-**npm run dev** starts the development server.
+**vp run dev** starts the development server.
 
-**npm run build** builds the application for production.
+**vp run build** builds the application for production.
 
 The tool automatically detects configuration and README files by checking:
 
@@ -26,11 +26,11 @@ The tool automatically detects configuration and README files by checking:
 Start development server with automatic file detection:
 
 ```bash
-npm run dev
+vp run dev
 ```
 
 Build with automatic file detection:
 
 ```bash
-npm run build
+vp run build
 ```

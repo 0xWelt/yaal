@@ -14,10 +14,11 @@ lint-staged are no longer used. Configuration lives in a single `vite.config.ts`
 - `vp fmt` - Format only (`vp fmt --check` to verify)
 - `vp lint` - Lint only
 - `vp run parse-readme` - Parse README.md to generate tool data
+- `vp run test` - Run the Node.js test files
 - `vp node scripts/parse-readme.js` - Run single script directly
 - `vp install` - Install dependencies with the right package manager
 
-**Note**: Do not run `npm run dev` (hangs), use `vp run build` and inspect generated files instead
+**Note**: Do not run `vp run dev` (the dev server hangs), use `vp run build` and inspect generated files instead
 
 ## Code Style Guidelines
 
