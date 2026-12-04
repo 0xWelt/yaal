@@ -2,9 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import ArchitectureDiagram, {
-  type ArchitectureData,
-} from '@/components/ArchitectureDiagram';
+import ArchitectureDiagram, { type ArchitectureData } from '@/components/ArchitectureDiagram';
 import Header from '@/components/Header';
 import { config } from '@/lib/config';
 import { browseCategories, countGroupedTools } from '@/lib/groupFilters';
@@ -19,9 +17,7 @@ interface CategoryOverview {
 // and a clickable category overview. Every element links back to the
 // taxonomy (home page) filtered to that category.
 export default function ArchitecturePage() {
-  const [architecture, setArchitecture] = useState<ArchitectureData | null>(
-    null
-  );
+  const [architecture, setArchitecture] = useState<ArchitectureData | null>(null);
   const [overview, setOverview] = useState<CategoryOverview[]>([]);
   const [error, setError] = useState('');
 
@@ -63,7 +59,7 @@ export default function ArchitecturePage() {
             name: cat.name || name,
             description: cat.description || '',
             count: countGroupedTools(cat),
-          }))
+          })),
         );
       } catch (e) {
         console.error('Failed to load architecture:', e);
@@ -96,11 +92,7 @@ export default function ArchitecturePage() {
           </div>
         ) : architecture ? (
           <>
-            <ArchitectureDiagram
-              data={architecture}
-              categories={overview}
-              variant="hero"
-            />
+            <ArchitectureDiagram data={architecture} categories={overview} variant="hero" />
 
             <h2 className="mt-12 mb-5 text-center text-xl font-semibold text-gray-900 transition-colors duration-200 dark:text-white">
               Explore Categories

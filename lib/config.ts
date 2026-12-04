@@ -7,8 +7,7 @@ const isProductionBuild = process.env.NODE_ENV === 'production';
 
 // 运行时检测是否在 GitHub Pages
 const isRuntimeGitHubPages =
-  typeof window !== 'undefined' &&
-  window.location.hostname.endsWith('.github.io');
+  typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io');
 
 // 最终判断：构建时使用环境变量，运行时使用域名检测
 const isGitHubPages = isBuildTime ? isProductionBuild : isRuntimeGitHubPages;
@@ -31,8 +30,7 @@ export const config = {
   },
 
   // Helper function to get full path (build-time)
-  getFullPath: (path: string) =>
-    `${isGitHubPages ? `/${githubConfig.repo}` : ''}${path}`,
+  getFullPath: (path: string) => `${isGitHubPages ? `/${githubConfig.repo}` : ''}${path}`,
 
   // Runtime path utilities for client-side
   runtime: {
@@ -49,10 +47,7 @@ export const config = {
         }
 
         // 备用检测：如果路径已经包含仓库名
-        if (
-          pathname === `/${repoName}` ||
-          pathname.startsWith(`/${repoName}/`)
-        ) {
+        if (pathname === `/${repoName}` || pathname.startsWith(`/${repoName}/`)) {
           return `/${repoName}`;
         }
       }

@@ -6,11 +6,7 @@ interface GitHubCornerProps {
   color?: string;
 }
 
-export default function GitHubCorner({
-  url,
-  size = 60,
-  color = '#151513',
-}: GitHubCornerProps) {
+export default function GitHubCorner({ url, size = 60, color = '#151513' }: GitHubCornerProps) {
   // Check if URL is a GitHub repository
   const isGitHubRepo = url.includes('github.com');
 

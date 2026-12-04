@@ -36,11 +36,7 @@ export default function Header({ title, description }: HeaderProps) {
                 stroke="currentColor"
                 strokeWidth={2}
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 4v16m8-8H4"
-                />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
               </svg>
               <span className="hidden sm:inline">Submit an entry</span>
             </a>
@@ -61,11 +57,7 @@ export default function Header({ title, description }: HeaderProps) {
                   strokeLinejoin="round"
                   d="M4 5a1 1 0 011-1h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5z"
                 />
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M9 8h6M9 12h6M9 16h4"
-                />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 8h6M9 12h6M9 16h4" />
               </svg>
               <span className="hidden sm:inline">Architecture</span>
             </Link>

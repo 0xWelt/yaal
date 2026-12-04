@@ -21,11 +21,7 @@ interface ToolCardProps {
   onSelectGroup?: (_category: string, _path: string[]) => void;
 }
 
-export default function ToolCard({
-  tool,
-  groups,
-  onSelectGroup,
-}: ToolCardProps) {
+export default function ToolCard({ tool, groups, onSelectGroup }: ToolCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [failedImage, setFailedImage] = useState<string | null>(null);
   const [loadedImage, setLoadedImage] = useState<string | null>(null);
@@ -57,9 +53,7 @@ export default function ToolCard({
   };
 
   return (
-    <div
-      className={`card relative flex h-full flex-col ${showImage ? 'overflow-hidden' : ''}`}
-    >
+    <div className={`card relative flex h-full flex-col ${showImage ? 'overflow-hidden' : ''}`}>
       {/* GitHub Corner */}
       <GitHubCorner url={tool.url} />
 
@@ -103,9 +97,7 @@ export default function ToolCard({
             >
               {tool.description}
               {!isExpanded && tool.description.length > 80 && (
-                <span className="dark:text-primary-400 ml-1 font-medium text-primary-600">
-                  ...
-                </span>
+                <span className="dark:text-primary-400 ml-1 font-medium text-primary-600">...</span>
               )}
             </div>
           </div>
@@ -125,17 +117,12 @@ export default function ToolCard({
             ) : (
               <button
                 key={`${group}-${index}`}
-                onClick={() =>
-                  onSelectGroup?.(
-                    visibleGroups[0],
-                    visibleGroups.slice(1, index + 1)
-                  )
-                }
+                onClick={() => onSelectGroup?.(visibleGroups[0], visibleGroups.slice(1, index + 1))}
                 className={`inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-semibold transition-all duration-200 hover:scale-105 hover:shadow-sm ${getSubcategoryColor(tool.category, group)}`}
               >
                 {group}
               </button>
-            )
+            ),
           )}
         </div>
       </div>

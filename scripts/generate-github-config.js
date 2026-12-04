@@ -32,7 +32,7 @@ Examples:
       console.log(`📁 Using local directory config: ${configPath}`);
     } else {
       console.error(
-        `❌ yaal.config.yaml not found in parent or local directory. Please create this file with your GitHub repository URL.`
+        `❌ yaal.config.yaml not found in parent or local directory. Please create this file with your GitHub repository URL.`,
       );
       process.exit(1);
     }
@@ -42,7 +42,7 @@ Examples:
 
     if (!config.github) {
       console.error(
-        'GitHub URL not found in yaal.config.yaml. Please add "github: https://github.com/owner/repo"'
+        'GitHub URL not found in yaal.config.yaml. Please add "github: https://github.com/owner/repo"',
       );
       process.exit(1);
     }
@@ -51,9 +51,7 @@ Examples:
     const match = url.match(/github\.com\/([^/]+)\/([^/]+)/);
 
     if (!match) {
-      console.error(
-        `Invalid GitHub URL format: ${url}. Expected: https://github.com/owner/repo`
-      );
+      console.error(`Invalid GitHub URL format: ${url}. Expected: https://github.com/owner/repo`);
       process.exit(1);
     }
 
@@ -92,12 +90,7 @@ Examples:
         foundTitle = true;
         continue;
       }
-      if (
-        foundTitle &&
-        line &&
-        !line.startsWith('#') &&
-        !line.startsWith('[')
-      ) {
+      if (foundTitle && line && !line.startsWith('#') && !line.startsWith('[')) {
         description = line.replace(/^>/, '').trim();
         break;
       }
@@ -109,12 +102,8 @@ Examples:
     // "Submit an entry" target: the instance's CONTRIBUTING.md when it exists
     // next to the config, otherwise the repository's pull request list.
     const repoUrl = `https://github.com/${owner}/${repo}`;
-    const hasContributing = fs.existsSync(
-      path.join(path.dirname(configPath), 'CONTRIBUTING.md')
-    );
-    const submitUrl = hasContributing
-      ? `${repoUrl}/blob/HEAD/CONTRIBUTING.md`
-      : `${repoUrl}/pulls`;
+    const hasContributing = fs.existsSync(path.join(path.dirname(configPath), 'CONTRIBUTING.md'));
+    const submitUrl = hasContributing ? `${repoUrl}/blob/HEAD/CONTRIBUTING.md` : `${repoUrl}/pulls`;
 
     // 生成 GitHub 配置文件
     const githubConfig = {

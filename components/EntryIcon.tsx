@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { iconCandidates } from '@/lib/entryIcon';
 
 interface EntryIconProps {
@@ -15,16 +15,15 @@ function letterFor(name: string) {
 }
 
 export default function EntryIcon({ name, url, icon }: EntryIconProps) {
+  return <EntryIconImage key={`${url}\0${icon ?? ''}`} name={name} url={url} icon={icon} />;
+}
+
+function EntryIconImage({ name, url, icon }: EntryIconProps) {
   const candidates = iconCandidates(url, icon);
   const [index, setIndex] = useState(0);
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   const src = candidates[index];
   const loaded = Boolean(src) && loadedSrc === src;
-
-  useEffect(() => {
-    setIndex(0);
-    setLoadedSrc(null);
-  }, [url, icon]);
 
   return (
     <span
@@ -48,9 +47,7 @@ export default function EntryIcon({ name, url, icon }: EntryIconProps) {
         />
       )}
       {!loaded && (
-        <span className="absolute inset-0 flex items-center justify-center">
-          {letterFor(name)}
-        </span>
+        <span className="absolute inset-0 flex items-center justify-center">{letterFor(name)}</span>
       )}
     </span>
   );

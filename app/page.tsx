@@ -51,16 +51,13 @@ interface ProjectInfo {
 
 export default function Home() {
   const [tools, setTools] = useState<Tool[]>([]);
-  const [categories, setCategories] = useState<Record<string, CategoryData>>(
-    {}
-  );
+  const [categories, setCategories] = useState<Record<string, CategoryData>>({});
   const [projectInfo, setProjectInfo] = useState<ProjectInfo>({
     title: '',
     description: '',
     itemCount: 0,
     categoryCount: 0,
   });
-  const [filteredTools, setFilteredTools] = useState<Tool[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedNested, setSelectedNested] = useState<string[][]>([]);
@@ -73,15 +70,60 @@ export default function Home() {
   // Tags belong to the current category, narrowed by selected subcategories.
   const scopedTags = useMemo(
     () => tagsForSelection(tools, categories, selectedCategory, selectedNested),
-    [tools, categories, selectedCategory, selectedNested]
+    [tools, categories, selectedCategory, selectedNested],
   );
   const activeTags = useMemo(
-    () =>
-      selectedCategory
-        ? selectedTags.filter((tag) => scopedTags.includes(tag))
-        : [],
-    [selectedCategory, selectedTags, scopedTags]
+    () => (selectedCategory ? selectedTags.filter((tag) => scopedTags.includes(tag)) : []),
+    [selectedCategory, selectedTags, scopedTags],
   );
+  const filteredTools = useMemo(() => {
+    let filtered = tools;
+
+    if (searchTerm) {
+      const term = searchTerm.toLowerCase();
+      filtered = filtered.filter(
+        (tool) =>
+          tool.name.toLowerCase().includes(term) ||
+          tool.description.toLowerCase().includes(term) ||
+          tool.category.toLowerCase().includes(term) ||
+          tool.subcategory.toLowerCase().includes(term) ||
+          toolGroups(tool).some((group) => group.toLowerCase().includes(term)) ||
+          (tool.tags ?? []).some((tag) => tag.toLowerCase().includes(term)),
+      );
+    }
+
+    filtered = filtered.filter((tool) =>
+      toolMatchesSelection(
+        tool,
+        selectedCategory ? [selectedCategory] : [],
+        selectedNested,
+        categories,
+      ),
+    );
+
+    if (activeTags.length > 0) {
+      filtered = filtered.filter((tool) =>
+        (tool.tags ?? []).some((tag) => activeTags.includes(tag)),
+      );
+    }
+
+    return filtered;
+  }, [tools, categories, searchTerm, selectedCategory, selectedNested, activeTags]);
+
+  const tagScopeKey = loading ? null : `${selectedCategory}\0${scopedTags.join('\0')}`;
+  const [appliedTagScopeKey, setAppliedTagScopeKey] = useState<string | null>(tagScopeKey);
+  if (appliedTagScopeKey !== tagScopeKey) {
+    setAppliedTagScopeKey(tagScopeKey);
+    if (tagScopeKey !== null) {
+      setSelectedTags((prev) => {
+        const next = selectedCategory ? prev.filter((tag) => scopedTags.includes(tag)) : [];
+        if (next.length === prev.length && next.every((tag, index) => tag === prev[index])) {
+          return prev;
+        }
+        return next;
+      });
+    }
+  }
 
   useEffect(() => {
     // 加载数据 - 使用统一配置
@@ -98,16 +140,15 @@ export default function Home() {
           projectPath,
         });
 
-        const [toolsResponse, categoriesResponse, projectResponse] =
-          await Promise.all([
-            fetch(toolsPath),
-            fetch(categoriesPath),
-            fetch(projectPath),
-          ]);
+        const [toolsResponse, categoriesResponse, projectResponse] = await Promise.all([
+          fetch(toolsPath),
+          fetch(categoriesPath),
+          fetch(projectPath),
+        ]);
 
         if (!toolsResponse.ok || !categoriesResponse.ok) {
           throw new Error(
-            `Failed to load data files: ${toolsResponse.status} ${categoriesResponse.status}`
+            `Failed to load data files: ${toolsResponse.status} ${categoriesResponse.status}`,
           );
         }
 
@@ -125,7 +166,6 @@ export default function Home() {
         setTools(toolsData);
         setCategories(categoriesData);
         setProjectInfo(projectData);
-        setFilteredTools(toolsData);
 
         // Restore filters from the URL (?category=a&subcategory=x&group=y&tag=t).
         // Repeated category params collapse to one browse category. A wrapper
@@ -136,13 +176,11 @@ export default function Home() {
           toolsData,
           categoriesData,
           resolved.category,
-          resolved.nested
+          resolved.nested,
         );
         setSelectedCategories(resolved.category ? [resolved.category] : []);
         setSelectedNested(resolved.nested);
-        setSelectedTags(
-          resolved.tags.filter((tag) => allowedTags.includes(tag))
-        );
+        setSelectedTags(resolved.tags.filter((tag) => allowedTags.includes(tag)));
       } catch (error) {
         console.error('Error loading data:', error);
         // 显示错误信息给用户
@@ -150,12 +188,10 @@ export default function Home() {
         setCategories({});
         setProjectInfo({
           title: 'Parse Error',
-          description:
-            'Failed to load project data. Please check README.md format.',
+          description: 'Failed to load project data. Please check README.md format.',
           itemCount: 0,
           categoryCount: 0,
         });
-        setFilteredTools([]);
       } finally {
         setLoading(false);
       }
@@ -163,70 +199,6 @@ export default function Home() {
 
     void loadData();
   }, []);
-
-  useEffect(() => {
-    // 过滤工具
-    let filtered = tools;
-
-    // 按搜索词过滤
-    if (searchTerm) {
-      const term = searchTerm.toLowerCase();
-      filtered = filtered.filter(
-        (tool) =>
-          tool.name.toLowerCase().includes(term) ||
-          tool.description.toLowerCase().includes(term) ||
-          tool.category.toLowerCase().includes(term) ||
-          tool.subcategory.toLowerCase().includes(term) ||
-          toolGroups(tool).some((group) =>
-            group.toLowerCase().includes(term)
-          ) ||
-          (tool.tags ?? []).some((tag) => tag.toLowerCase().includes(term))
-      );
-    }
-
-    // One top-level category, then OR within each nested level.
-    filtered = filtered.filter((tool) =>
-      toolMatchesSelection(
-        tool,
-        selectedCategory ? [selectedCategory] : [],
-        selectedNested,
-        categories
-      )
-    );
-
-    // Tags: OR within the selection, AND with the category filter.
-    if (activeTags.length > 0) {
-      filtered = filtered.filter((tool) =>
-        (tool.tags ?? []).some((tag) => activeTags.includes(tag))
-      );
-    }
-
-    setFilteredTools(filtered);
-  }, [
-    tools,
-    categories,
-    searchTerm,
-    selectedCategory,
-    selectedNested,
-    activeTags,
-  ]);
-
-  // Drop tags that are not on the entries currently in view.
-  useEffect(() => {
-    if (loading) return;
-    setSelectedTags((prev) => {
-      const next = selectedCategory
-        ? prev.filter((tag) => scopedTags.includes(tag))
-        : [];
-      if (
-        next.length === prev.length &&
-        next.every((tag, index) => tag === prev[index])
-      ) {
-        return prev;
-      }
-      return next;
-    });
-  }, [loading, scopedTags, selectedCategory]);
 
   // Keep the URL in sync so filtered views can be shared / reloaded.
   useEffect(() => {
@@ -246,9 +218,7 @@ export default function Home() {
     list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
 
   const handleCategoryToggle = (category: string) => {
-    setSelectedCategories((prev) =>
-      prev.length === 1 && prev[0] === category ? [] : [category]
-    );
+    setSelectedCategories((prev) => (prev.length === 1 && prev[0] === category ? [] : [category]));
     setSelectedNested([]);
     setSelectedTags([]);
   };
@@ -302,9 +272,7 @@ export default function Home() {
         onNestedToggle={(depth, name) =>
           setSelectedNested((prev) => toggleNested(prev, depth, name))
         }
-        onNestedClear={(depth) =>
-          setSelectedNested((prev) => clearNested(prev, depth))
-        }
+        onNestedClear={(depth) => setSelectedNested((prev) => clearNested(prev, depth))}
         onTagToggle={handleTagToggle}
         onClearSelection={handleClearTopNavSelection}
       />
@@ -380,9 +348,7 @@ export default function Home() {
             Submit an entry
           </a>
           {' · '}
-          <time dateTime={githubConfig.buildTime}>
-            Last updated {lastUpdated}
-          </time>
+          <time dateTime={githubConfig.buildTime}>Last updated {lastUpdated}</time>
         </p>
       </footer>
     </div>
