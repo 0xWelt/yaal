@@ -46,14 +46,12 @@ export default function ArchitectureDiagram({
   const nodeById = new Map(data.nodes.map((n) => [n.id, n]));
   const incoming = (id: string) => data.edges.filter((e) => e.to === id);
   const outgoing = (id: string) => data.edges.filter((e) => e.from === id);
-  const resolveLabel = (id: string) =>
-    groupById.get(id)?.title || nodeById.get(id)?.name || id;
+  const resolveLabel = (id: string) => groupById.get(id)?.title || nodeById.get(id)?.name || id;
 
   const main =
     data.groups.reduce(
-      (best, g) =>
-        outgoing(g.id).length > outgoing(best.id).length ? g : best,
-      data.groups[0]
+      (best, g) => (outgoing(g.id).length > outgoing(best.id).length ? g : best),
+      data.groups[0],
     ) || null;
 
   if (!main) {
@@ -67,11 +65,7 @@ export default function ArchitectureDiagram({
   const up = incoming(main.id).map((e) => e.from);
   const down = outgoing(main.id).map((e) => ({ id: e.to, label: e.label }));
   const side = data.edges.filter(
-    (e) =>
-      e.from !== main.id &&
-      e.to !== main.id &&
-      !up.includes(e.from) &&
-      !up.includes(e.to)
+    (e) => e.from !== main.id && e.to !== main.id && !up.includes(e.from) && !up.includes(e.to),
   );
   const hero = variant === 'hero';
 
@@ -91,11 +85,7 @@ export default function ArchitectureDiagram({
         ? ' border-indigo-200 bg-gradient-to-br from-indigo-50 to-white text-indigo-900 dark:border-indigo-500/40 dark:from-indigo-950/60 dark:to-gray-900 dark:text-indigo-100'
         : ' border-violet-200 bg-gradient-to-br from-violet-50 to-white text-violet-900 dark:border-violet-500/40 dark:from-violet-950/50 dark:to-gray-900 dark:text-violet-100');
     const el = <div className={cls}>{label}</div>;
-    return cat ? (
-      <Link href={`/?category=${encodeURIComponent(cat)}`}>{el}</Link>
-    ) : (
-      el
-    );
+    return cat ? <Link href={`/?category=${encodeURIComponent(cat)}`}>{el}</Link> : el;
   };
 
   return (
@@ -145,13 +135,7 @@ export default function ArchitectureDiagram({
               );
               return (
                 <span key={item}>
-                  {cat ? (
-                    <Link href={`/?category=${encodeURIComponent(cat)}`}>
-                      {chip}
-                    </Link>
-                  ) : (
-                    chip
-                  )}
+                  {cat ? <Link href={`/?category=${encodeURIComponent(cat)}`}>{chip}</Link> : chip}
                 </span>
               );
             })}
@@ -191,9 +175,7 @@ export default function ArchitectureDiagram({
                 <span>{resolveLabel(e.from)}</span>
               );
               const toEl = toCat ? (
-                <Link href={`/?category=${encodeURIComponent(toCat)}`}>
-                  {resolveLabel(e.to)}
-                </Link>
+                <Link href={`/?category=${encodeURIComponent(toCat)}`}>{resolveLabel(e.to)}</Link>
               ) : (
                 <span>{resolveLabel(e.to)}</span>
               );

@@ -20,7 +20,7 @@ function getRepositoryName() {
     console.log(`📁 Using local directory config: ${configPath}`);
   } else {
     throw new Error(
-      'yaal.config.yaml not found in parent or local directory. Please create this file with your GitHub repository URL.'
+      'yaal.config.yaml not found in parent or local directory. Please create this file with your GitHub repository URL.',
     );
   }
 
@@ -29,7 +29,7 @@ function getRepositoryName() {
 
   if (!config.github) {
     throw new Error(
-      'GitHub URL not found in yaal.config.yaml. Please add "github: https://github.com/owner/repo"'
+      'GitHub URL not found in yaal.config.yaml. Please add "github: https://github.com/owner/repo"',
     );
   }
 
@@ -37,9 +37,7 @@ function getRepositoryName() {
   const match = url.match(/github\.com\/([^/]+)\/([^/]+)/);
 
   if (!match) {
-    throw new Error(
-      `Invalid GitHub URL format: ${url}. Expected: https://github.com/owner/repo`
-    );
+    throw new Error(`Invalid GitHub URL format: ${url}. Expected: https://github.com/owner/repo`);
   }
 
   return `/${match[2].replace(/\.git$/, '')}`;

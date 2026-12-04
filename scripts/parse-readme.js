@@ -47,9 +47,7 @@ function parseReadme(readmePath) {
   }
 
   if (!description) {
-    console.error(
-      '❌ ERROR: README.md must have a description after the title'
-    );
+    console.error('❌ ERROR: README.md must have a description after the title');
     console.error('   Example: > A curated list of awesome tools');
     process.exit(1);
   }
@@ -66,9 +64,7 @@ function parseReadme(readmePath) {
       for (let j = i + 1; j < Math.min(i + 4, lines.length); j++) {
         const descLine = lines[j].trim();
         if (descLine && descLine.startsWith('>')) {
-          categoryDescriptions[currentCategory] = descLine
-            .replace(/^>\s*/, '')
-            .trim();
+          categoryDescriptions[currentCategory] = descLine.replace(/^>\s*/, '').trim();
           break;
         }
         // 如果遇到新的标题，停止查找
@@ -85,9 +81,7 @@ function parseReadme(readmePath) {
       const subcategoryContent = subcategoryMatch[1].trim();
 
       // 检查是否是直接工具格式：### [Name](URL)
-      const directToolMatch = subcategoryContent.match(
-        /^\[([^\]]+)\]\(([^)]+)\)$/
-      );
+      const directToolMatch = subcategoryContent.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
       if (directToolMatch && currentCategory) {
         // 这是直接工具，不是子分类
         const name = directToolMatch[1].trim();
@@ -97,11 +91,7 @@ function parseReadme(readmePath) {
         let description = '';
         for (let j = i + 1; j < lines.length; j++) {
           const nextLine = lines[j].trim();
-          if (
-            nextLine &&
-            !nextLine.startsWith('#') &&
-            !nextLine.startsWith('-')
-          ) {
+          if (nextLine && !nextLine.startsWith('#') && !nextLine.startsWith('-')) {
             // Preview directives are metadata, not the description.
             if (imageDirectiveToken(nextLine)) continue;
             description = nextLine.replace(/^>\s*/, '').trim();
@@ -138,8 +128,9 @@ function parseReadme(readmePath) {
       for (let j = i + 1; j < Math.min(i + 4, lines.length); j++) {
         const descLine = lines[j].trim();
         if (descLine && descLine.startsWith('>')) {
-          subcategoryDescriptions[`${currentCategory}::${currentSubcategory}`] =
-            descLine.replace(/^>\s*/, '').trim();
+          subcategoryDescriptions[`${currentCategory}::${currentSubcategory}`] = descLine
+            .replace(/^>\s*/, '')
+            .trim();
           break;
         }
         // 如果遇到新的标题，停止查找
@@ -182,11 +173,7 @@ function parseReadme(readmePath) {
       let description = '';
       for (let j = i + 1; j < lines.length; j++) {
         const nextLine = lines[j].trim();
-        if (
-          nextLine &&
-          !nextLine.startsWith('#') &&
-          !nextLine.startsWith('-')
-        ) {
+        if (nextLine && !nextLine.startsWith('#') && !nextLine.startsWith('-')) {
           // Preview directives are metadata, not the description.
           if (imageDirectiveToken(nextLine)) continue;
           description = nextLine.replace(/^["']|["']$/g, '').trim(); // 移除引号
@@ -284,27 +271,16 @@ function buildTree(tools, descByPath) {
 function countEntries(node) {
   const direct = Array.isArray(node.tools) ? node.tools.length : 0;
   const children = node.children || node.subcategories || {};
-  return (
-    direct +
-    Object.values(children).reduce((sum, child) => sum + countEntries(child), 0)
-  );
+  return direct + Object.values(children).reduce((sum, child) => sum + countEntries(child), 0);
 }
 
 // 生成分类结构
-function generateCategories(
-  tools,
-  categoryDescriptions,
-  subcategoryDescriptions
-) {
+function generateCategories(tools, categoryDescriptions, subcategoryDescriptions) {
   const descByPath = new Map();
-  for (const [category, description] of Object.entries(
-    categoryDescriptions || {}
-  )) {
+  for (const [category, description] of Object.entries(categoryDescriptions || {})) {
     descByPath.set(category, description || '');
   }
-  for (const [key, description] of Object.entries(
-    subcategoryDescriptions || {}
-  )) {
+  for (const [key, description] of Object.entries(subcategoryDescriptions || {})) {
     const splitAt = key.indexOf('::');
     if (splitAt === -1) continue;
     const category = key.slice(0, splitAt);
@@ -430,12 +406,7 @@ function readEntryFile(filePath, dirTitles) {
 function listEntryFiles(dir) {
   return fs
     .readdirSync(dir, { withFileTypes: true })
-    .filter(
-      (entry) =>
-        entry.isFile() &&
-        entry.name.endsWith('.md') &&
-        entry.name !== '_meta.md'
-    )
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.md') && entry.name !== '_meta.md')
     .map((entry) => entry.name)
     .sort((a, b) => a.localeCompare(b.name));
 }
@@ -573,9 +544,7 @@ function parseMermaidFlowchart(source) {
 function extractArchitecture(readmePath) {
   if (!fs.existsSync(readmePath)) return null;
   const content = fs.readFileSync(readmePath, 'utf8');
-  const archMatch = content.match(
-    /##\s+Architecture\s*\n([\s\S]*?)(?=\n##\s|$)/
-  );
+  const archMatch = content.match(/##\s+Architecture\s*\n([\s\S]*?)(?=\n##\s|$)/);
   if (!archMatch) return null;
   const mermaidMatch = archMatch[1].match(/```mermaid\n([\s\S]*?)```/);
   if (!mermaidMatch) return null;
@@ -625,7 +594,7 @@ Examples:
         console.log(`📁 Using local directory README: ${readmePath}`);
       } else {
         console.error(
-          `❌ README.md not found in parent or local directory. Please create this file.`
+          `❌ README.md not found in parent or local directory. Please create this file.`,
         );
         process.exit(1);
       }
@@ -656,7 +625,7 @@ Examples:
       categories = generateCategories(
         parsed.tools,
         parsed.categoryDescriptions,
-        parsed.subcategoryDescriptions
+        parsed.subcategoryDescriptions,
       );
     }
 
@@ -673,15 +642,12 @@ Examples:
     }
 
     // 写入工具数据
-    fs.writeFileSync(
-      path.join(publicDataDir, 'tools.json'),
-      JSON.stringify(tools, null, 2)
-    );
+    fs.writeFileSync(path.join(publicDataDir, 'tools.json'), JSON.stringify(tools, null, 2));
 
     // 写入分类数据
     fs.writeFileSync(
       path.join(publicDataDir, 'categories.json'),
-      JSON.stringify(categories, null, 2)
+      JSON.stringify(categories, null, 2),
     );
 
     // 写入项目信息
@@ -693,7 +659,7 @@ Examples:
     };
     fs.writeFileSync(
       path.join(publicDataDir, 'project.json'),
-      JSON.stringify(projectData, null, 2)
+      JSON.stringify(projectData, null, 2),
     );
 
     // 写入架构信息（可选：README 有 Architecture 章节时）
@@ -716,7 +682,7 @@ Examples:
     Object.keys(categories).forEach((category) => {
       const childGroups = Object.keys(categories[category].children || {});
       console.log(
-        `- ${category}: ${childGroups.length} child groups, ${countEntries(categories[category])} items`
+        `- ${category}: ${childGroups.length} child groups, ${countEntries(categories[category])} items`,
       );
     });
   } catch (error) {
@@ -728,8 +694,7 @@ Examples:
 export { parseContentsDirectory, parseReadme, generateCategories };
 
 // 如果直接运行此脚本
-const invokedDirectly =
-  process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+const invokedDirectly = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 if (invokedDirectly) {
   main().catch((error) => {

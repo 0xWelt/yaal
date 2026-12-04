@@ -14,7 +14,7 @@ lint-staged are no longer used. Configuration lives in a single `vite.config.ts`
 - `vp fmt` - Format only (`vp fmt --check` to verify)
 - `vp lint` - Lint only
 - `vp run parse-readme` - Parse README.md to generate tool data
-- `vp run test` - Run the Node.js test files
+- `vp test` - Run the test suite (`vite-plus/test`)
 - `vp node scripts/parse-readme.js` - Run single script directly
 - `vp install` - Install dependencies with the right package manager
 
@@ -23,7 +23,7 @@ lint-staged are no longer used. Configuration lives in a single `vite.config.ts`
 ## Code Style Guidelines
 
 - **Imports**: TypeScript, no extensions, use `@/` alias
-- **Formatting**: 2 spaces, single quotes, semicolons, trailing commas (Oxfmt, see `fmt` in `vite.config.ts`)
+- **Formatting**: 2 spaces, single quotes, semicolons, trailing commas (`trailingComma: 'all'`), print width 100 (Oxfmt, see `fmt` in `vite.config.ts`)
 - **Types**: Interfaces for props (`Tool`, `ToolCardProps`), strict TypeScript
 - **Naming**: PascalCase components, camelCase functions/variables
 - **Error handling**: Try-catch with fallbacks, never throw in UI

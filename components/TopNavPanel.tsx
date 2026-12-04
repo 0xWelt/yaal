@@ -21,13 +21,7 @@ interface TopNavPanelProps {
   onClearSelection: () => void;
 }
 
-function ChipTooltip({
-  text,
-  widthClass,
-}: {
-  text?: string;
-  widthClass: string;
-}) {
+function ChipTooltip({ text, widthClass }: { text?: string; widthClass: string }) {
   if (!text) return null;
   return (
     <div className="pointer-events-none absolute top-full left-1/2 z-[100] mt-2 hidden w-max max-w-[min(20rem,calc(100vw-2rem))] -translate-x-1/2 group-hover:block">
@@ -56,8 +50,7 @@ export default function TopNavPanel({
   const categoryKeys = Object.keys(categories);
   // The first row is single-select. A repeated category in state still shows
   // only the first name that exists in this row.
-  const selectedCategory =
-    selectedCategories.find((category) => categories[category]) || '';
+  const selectedCategory = selectedCategories.find((category) => categories[category]) || '';
   const hasSelection =
     Boolean(selectedCategory) ||
     selectedNested.some((names) => names.length > 0) ||
@@ -99,10 +92,7 @@ export default function TopNavPanel({
                 >
                   {category}
                 </button>
-                <ChipTooltip
-                  text={categories[category]?.description}
-                  widthClass="w-80"
-                />
+                <ChipTooltip text={categories[category]?.description} widthClass="w-80" />
               </div>
             ))}
           </div>
@@ -151,13 +141,8 @@ export default function TopNavPanel({
               ))}
             </div>
           ) : (
-            <div
-              key="tags"
-              className="mt-2 flex flex-wrap items-center gap-2 pt-2"
-            >
-              <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                Tags
-              </span>
+            <div key="tags" className="mt-2 flex flex-wrap items-center gap-2 pt-2">
+              <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Tags</span>
               {row.tags.map((tag) => (
                 <button
                   key={tag}
@@ -173,7 +158,7 @@ export default function TopNavPanel({
                 </button>
               ))}
             </div>
-          )
+          ),
         )}
       </div>
     </div>

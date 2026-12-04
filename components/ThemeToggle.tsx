@@ -19,25 +19,18 @@ function subscribeToMediaQuery(callback: () => void) {
 
 function getSystemTheme(): 'light' | 'dark' {
   if (typeof window === 'undefined') return 'light';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
-    ? 'dark'
-    : 'light';
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>(() => getInitialTheme());
-  const systemTheme = useSyncExternalStore(
-    subscribeToMediaQuery,
-    getSystemTheme,
-    () => 'light'
-  );
+  const systemTheme = useSyncExternalStore(subscribeToMediaQuery, getSystemTheme, () => 'light');
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
     const root = document.documentElement;
-    const isDark =
-      theme === 'dark' || (theme === 'system' && systemTheme === 'dark');
+    const isDark = theme === 'dark' || (theme === 'system' && systemTheme === 'dark');
 
     if (isDark) {
       root.classList.add('dark');
@@ -67,12 +60,7 @@ export default function ThemeToggle() {
         }`}
         title="Light mode"
       >
-        <svg
-          className="h-5 w-5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
+        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -91,12 +79,7 @@ export default function ThemeToggle() {
         }`}
         title="Dark mode"
       >
-        <svg
-          className="h-5 w-5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
+        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -115,12 +98,7 @@ export default function ThemeToggle() {
         }`}
         title="System preference"
       >
-        <svg
-          className="h-5 w-5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
+        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
