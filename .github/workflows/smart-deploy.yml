@@ -173,14 +173,19 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
+      # Scope the artifact name to this run attempt so a re-run does not collide
+      # with a previous github-pages artifact (actions/deploy-pages#338).
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: ./out
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
 
   skip-build:
     needs: check-changes
