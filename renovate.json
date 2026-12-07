@@ -9,6 +9,8 @@
   "automergeStrategy": "squash",
   "platformAutomerge": true,
   "internalChecksFilter": "strict",
+  "npmrc": "allow-remote=all",
+  "npmrcMerge": true,
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["* 0-5 * * 1"],
