@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { load as yamlLoad } from 'js-yaml';
+import { readmeTitle } from './parse-readme.js';
 
 function generateGitHubConfig() {
   // 显示帮助信息
@@ -79,7 +80,7 @@ Examples:
     const readmeContent = fs.readFileSync(readmePath, 'utf-8');
 
     const titleMatch = readmeContent.match(/^#\s+(.+)$/m);
-    const title = titleMatch ? titleMatch[1].trim() : 'Awesome List';
+    const title = titleMatch ? readmeTitle(titleMatch[1]) : 'Awesome List';
 
     let description = '';
     const readmeLines = readmeContent.split(/\r?\n/);
