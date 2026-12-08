@@ -8,6 +8,11 @@ import { attachEntryIcons } from '../lib/entryIcon.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
+// Awesome lists put the badge in the H1. The site title is the heading text.
+function readmeTitle(heading) {
+  return heading.replace(/\s*\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)\s*$/, '').trim();
+}
+
 // 解析README.md并提取软件信息
 function parseReadme(readmePath) {
   const readmeContent = fs.readFileSync(readmePath, 'utf-8');
@@ -27,7 +32,7 @@ function parseReadme(readmePath) {
     console.error('   Example: # My Awesome List');
     process.exit(1);
   }
-  const title = titleMatch[1].trim();
+  const title = readmeTitle(titleMatch[1]);
 
   let description = '';
   const readmeLines = readmeContent.split(/\r?\n/);
@@ -457,7 +462,7 @@ function parseContentsDirectory(contentsDir) {
 function extractTitleDescription(readmePath) {
   const content = fs.readFileSync(readmePath, 'utf8');
   const titleMatch = content.match(/^#\s+(.+)$/m);
-  const title = titleMatch ? titleMatch[1].trim() : '';
+  const title = titleMatch ? readmeTitle(titleMatch[1]) : '';
 
   let description = '';
   const lines = content.split(/\r?\n/);
@@ -691,7 +696,7 @@ Examples:
   }
 }
 
-export { parseContentsDirectory, parseReadme, generateCategories };
+export { parseContentsDirectory, parseReadme, generateCategories, readmeTitle };
 
 // 如果直接运行此脚本
 const invokedDirectly = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
