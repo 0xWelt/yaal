@@ -15,6 +15,7 @@ Site engine for Awesome Lists, and the index of Awesome List repositories genera
   - [Large Language Models](#large-language-models)
   - [AI Agents](#ai-agents)
   - [AI Hardware](#ai-hardware)
+  - [AIGC](#aigc)
 
 ## Scope
 
@@ -45,6 +46,12 @@ This repository's README is the source of the public index. yaal maintains only 
 > Hardware products whose core selling point is AI or an AI agent.
 
 - [Awesome-AI-Hardware](https://github.com/0xWelt/awesome-ai-hardware) - A curated list of hardware products whose core selling point is AI or an AI agent (AI phones, AI glasses, AI wearables, robots).
+
+### AIGC
+
+> Generative image and video models, and products whose core is model-generated images or video. The name AIGC is broader, but this list currently covers image and video generation only.
+
+- [Awesome-AIGC](https://github.com/0xWelt/awesome-aigc) - Generative image and video models, and products whose core is model-generated images or video.
 
 ## Contributing
 
