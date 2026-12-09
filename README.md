@@ -14,6 +14,7 @@ Site engine for Awesome Lists, and the index of Awesome List repositories genera
 - [Artificial Intelligence](#artificial-intelligence)
   - [Large Language Models](#large-language-models)
   - [AI Agents](#ai-agents)
+  - [AI Hardware](#ai-hardware)
 
 ## Scope
 
@@ -38,6 +39,12 @@ This repository's README is the source of the public index. yaal maintains only 
 - [Awesome-Agent-Ecosystem](https://github.com/0xWelt/awesome-agent-ecosystem) - A curated list of terminal products, the services agents call, the models that drive them, and open standards. Live site: https://0xwelt.github.io/awesome-agent-ecosystem/.
 
 <!-- image: https://raw.githubusercontent.com/0xWelt/awesome-agent-ecosystem/main/docs/Awesome-Agent-Ecosystem.png -->
+
+### AI Hardware
+
+> Hardware products whose core selling point is AI or an AI agent.
+
+- [Awesome-AI-Hardware](https://github.com/0xWelt/awesome-ai-hardware) - A curated list of hardware products whose core selling point is AI or an AI agent (AI phones, AI glasses, AI wearables, robots).
 
 ## Contributing
 
