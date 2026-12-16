@@ -48,6 +48,7 @@ This repository's README.md is the source of the public index at https://0xwelt.
 - [Awesome-Agent-Ecosystem](https://github.com/0xWelt/awesome-agent-ecosystem): Terminal products people open, the services agents call, the models that drive them, and the open standards they share. A tool that authors an image or video as code and then renders it belongs here, under Agent Services / Design.
 - [Awesome-AI-Hardware](https://github.com/0xWelt/awesome-ai-hardware): Hardware products whose core selling point is AI or an AI agent.
 - [Awesome-AIGC](https://github.com/0xWelt/awesome-aigc): Generative image and video models, and products whose core is model-generated images or video.
+- [Awesome-Embodied-AI](https://github.com/0xWelt/awesome-embodied-ai): Published robot bodies and embodied models, plus key papers confirmed by the maintainer.
 - [Awesome-LLM-RL](https://github.com/0xWelt/awesome-llm-rl): Open-source projects, tools, and learning resources for reinforcement learning with LLMs.
 
 ## List data sources
