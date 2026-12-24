@@ -176,10 +176,60 @@ jobs:
       # Scope the artifact name to this run attempt so a re-run does not collide
       # with a previous github-pages artifact (actions/deploy-pages#338).
       - name: Upload artifact
+        id: upload
         uses: actions/upload-pages-artifact@v5
         with:
           name: github-pages-${{ github.run_attempt }}
           path: ./out
+
+      # deploy-pages@v5 lists artifacts via the runner's Results service, not REST.
+      # Retry only this lookup until deploy-pages supports artifact_id (actions/deploy-pages#451).
+      - name: Wait for the uploaded Pages artifact
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        timeout-minutes: 2
+        env:
+          ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        with:
+          script: |
+            const { ARTIFACT_NAME, ARTIFACT_ID, ACTIONS_RUNTIME_TOKEN: token, ACTIONS_RESULTS_URL } = process.env;
+            if (!/^[1-9]\d*$/.test(ARTIFACT_ID)) throw new Error('Missing or invalid Pages artifact ID');
+
+            // Match @actions/artifact listArtifacts() with the current run and job backend IDs.
+            let scope;
+            try {
+              const { scp } = JSON.parse(Buffer.from(token.split('.')[1], 'base64url'));
+              scope = scp.match(/(?:^| )Actions\.Results:([^: ]+):([^: ]+)(?: |$)/);
+            } catch {
+              throw new Error('Invalid Actions runtime token');
+            }
+            if (!scope) throw new Error('Missing Actions Results scope');
+            const url = URL.parse('/twirp/github.actions.results.api.v1.ArtifactService/ListArtifacts', ACTIONS_RESULTS_URL);
+            if (url?.protocol !== 'https:') throw new Error('Expected HTTPS for Actions Results');
+            const body = JSON.stringify({ workflow_run_backend_id: scope[1], workflow_job_run_backend_id: scope[2] });
+
+            for (const delay of [0, 1, 2, 4, 8, 16]) {
+              if (delay) {
+                core.info(`Pages artifact not visible yet. Checking again in ${delay}s.`);
+                await new Promise(resolve => setTimeout(resolve, delay * 1000));
+              }
+              const response = await fetch(url, {
+                method: 'POST', body, redirect: 'error', signal: AbortSignal.timeout(10000),
+                headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+              }).catch(() => { throw new Error('ListArtifacts request failed or timed out'); });
+              if (!response.ok) throw new Error(`ListArtifacts failed (HTTP ${response.status})`);
+              const data = await response.json().catch(() => { throw new Error('Invalid ListArtifacts JSON'); });
+              // Protobuf JSON can omit an empty repeated field.
+              if (data?.constructor === Object && !Object.keys(data).length) continue;
+              if (!Array.isArray(data?.artifacts)) throw new Error('Invalid ListArtifacts response');
+              const matches = data.artifacts.filter(a => a.name === ARTIFACT_NAME);
+              if (!matches.length) continue;
+              if (matches.length !== 1 || String(matches[0].database_id ?? matches[0].databaseId) !== ARTIFACT_ID) {
+                throw new Error('Ambiguous or mismatched Pages artifact');
+              }
+              return;
+            }
+            throw new Error('Timed out waiting for the uploaded Pages artifact');
 
       - name: Deploy to GitHub Pages
         id: deployment
